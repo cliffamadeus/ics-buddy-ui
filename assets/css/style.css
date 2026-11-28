@@ -1,0 +1,451 @@
+/* ============================================================
+   Polymer / Material Design 2014 — Ionic Sidebar Layout
+   ============================================================ */
+
+/* ---------- 1. RESET & BASE ---------- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary-500: #00695C;
+  --primary-600: #00574C;
+  --primary-700: #00463E;
+  --primary-50:  #E0F2F1;
+  
+  --accent-500: #FFC107;
+  --accent-600: #FFB300;
+
+  --bg-app:     #F4F6F8;
+  --bg-surface: #FFFFFF;
+  --text-main:  #202124;
+  --text-muted: #5F6368;
+  --divider:    #E0E0E0;
+
+  --elev-1: 0 1px 2px 0 rgba(60,64,67,0.3), 0 1px 3px 1px rgba(60,64,67,0.15);
+  --elev-2: 0 1px 2px 0 rgba(60,64,67,0.3), 0 2px 6px 2px rgba(60,64,67,0.15);
+  --elev-3: 0 4px 8px 3px rgba(60,64,67,0.15), 0 1px 3px rgba(60,64,67,0.3);
+
+  --navbar-height: 64px;
+  --sidebar-width: 280px; /* Slightly wider for Ionic feel */
+  
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 32px;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--bg-app);
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 0.875rem;
+  color: var(--text-main);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.material-icons {
+  font-size: 24px;
+  vertical-align: middle;
+  user-select: none;
+}
+
+/* ---------- 2. MATERIAL CARDS ---------- */
+.md-card {
+  background: var(--bg-surface);
+  border-radius: 4px;
+  box-shadow: var(--elev-1);
+  transition: box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+.md-card:hover {
+  box-shadow: var(--elev-2);
+}
+
+/* ---------- 3. STICKY NAVBAR ---------- */
+.navbar-paper {
+  background: var(--primary-500);
+  color: #fff;
+  box-shadow: var(--elev-2);
+  padding: 0 var(--space-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--navbar-height);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.menu-toggle {
+  display: flex;
+  background: transparent;
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+  color: #fff;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background-color 0.2s;
+}
+.menu-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.navbar-left h1 {
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.navbar-left h1 .material-icons {
+  color: var(--accent-500);
+  font-size: 24px;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.navbar-right .material-icons {
+  color: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 50%;
+  transition: background-color 0.2s, color 0.2s;
+}
+.navbar-right .material-icons:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.avatar-sm {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 4px 12px 4px 4px;
+  border-radius: 32px;
+  margin-left: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.avatar-sm:hover {
+  background-color: rgba(255, 255, 255, 0.25);
+}
+.avatar-sm .material-icons {
+  font-size: 28px;
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 50%;
+  padding: 2px;
+  color: #fff;
+}
+.avatar-sm span {
+  font-weight: 500;
+  font-size: 0.85rem;
+  color: #fff;
+}
+
+/* ---------- 4. APP LAYOUT ---------- */
+.app-layout {
+  display: flex;
+  flex: 1;
+  width: 100%;
+  position: relative;
+}
+
+/* ---------- 5. IONIC STYLE SIDEBAR ---------- */
+.sidebar {
+  position: fixed;
+  top: var(--navbar-height);
+  left: 0;
+  height: calc(100vh - var(--navbar-height));
+  width: var(--sidebar-width);
+  background: var(--bg-surface);
+  border-right: 1px solid var(--divider);
+  box-shadow: var(--elev-3);
+  z-index: 1050;
+  
+  /* Hidden off-screen by default */
+  transform: translateX(-100%);
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); 
+  
+  display: flex;
+  flex-direction: column;
+}
+
+/* Slide in when body has .menu-open */
+body.menu-open .sidebar {
+  transform: translateX(0);
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: var(--space-md);
+  border-bottom: 1px solid var(--divider);
+  color: var(--primary-700);
+}
+.sidebar-header .material-icons {
+  color: var(--accent-600);
+  font-size: 28px;
+}
+.sidebar-header span {
+  font-weight: 700;
+  font-size: 1.15rem;
+  white-space: nowrap;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 14px var(--space-md);
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border-left: 3px solid transparent;
+  transition: background-color 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+.nav-item .material-icons {
+  color: var(--text-muted);
+}
+.nav-item:hover {
+  background-color: #F1F3F4;
+  color: var(--text-main);
+}
+.nav-item.active {
+  background-color: var(--primary-50);
+  border-left-color: var(--accent-500);
+  color: var(--primary-700);
+}
+.nav-item.active .material-icons {
+  color: var(--primary-700);
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: var(--space-md);
+  border-top: 1px solid var(--divider);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+
+/* ---------- 6. IONIC BACKDROP ---------- */
+.sidebar-backdrop {
+  position: fixed;
+  top: var(--navbar-height);
+  left: 0;
+  width: 100vw;
+  height: calc(100vh - var(--navbar-height));
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 1040;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+
+/* Fade in backdrop when menu is open */
+body.menu-open .sidebar-backdrop {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ---------- 7. MAIN CONTENT ---------- */
+.main-content {
+  flex: 1;
+  width: 100%; /* Takes up 100% of the screen */
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.content-wrapper {
+  padding: var(--space-lg);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  flex: 1;
+}
+
+.dashboard-header h2 {
+  font-size: 1.75rem;
+  font-weight: 500;
+  color: var(--text-main);
+  letter-spacing: -0.5px;
+}
+.dashboard-header p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-top: 4px;
+}
+
+/* Stats Row */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-md);
+}
+.stat-card {
+  padding: var(--space-md);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.stat-card .material-icons {
+  font-size: 32px;
+  color: var(--primary-700);
+  background: var(--primary-50);
+  padding: 12px;
+  border-radius: 50%;
+}
+.stat-card h3 {
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--text-main);
+}
+.stat-card p {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: 0.8px;
+  margin-top: 4px;
+}
+
+/* ---------- 8. DATA TABLES ---------- */
+.detail-card {
+  padding: var(--space-md);
+}
+.detail-card h4 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--text-main);
+  margin-bottom: var(--space-sm);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--divider);
+}
+.detail-card h4 .material-icons {
+  color: var(--accent-600);
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.activity-table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+.activity-table th,
+.activity-table td {
+  text-align: left;
+  padding: 16px;
+  border-bottom: 1px solid var(--divider);
+}
+.activity-table th {
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background-color: #FAFAFA;
+}
+.activity-table tr:last-child td {
+  border-bottom: none;
+}
+.activity-table tr {
+  transition: background-color 0.1s;
+}
+.activity-table tr:hover {
+  background-color: #F8F9FA;
+}
+.activity-table td {
+  color: var(--text-main);
+  font-size: 0.9rem;
+}
+
+/* Badges */
+.badge {
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.badge.success {
+  background-color: #E8F5E9;
+  color: #2E7D32;
+}
+.badge.warning {
+  background-color: #FFF3E0;
+  color: #E65100;
+}
+
+/* ---------- 9. FOOTER ---------- */
+.footer-paper {
+  text-align: center;
+  padding: var(--space-md) 0 0 0;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: auto;
+}
+
+/* ============================================================
+   10. RESPONSIVE
+   ============================================================ */
+@media (max-width: 1024px) {
+  .content-wrapper {
+    padding: var(--space-md);
+  }
+}
+
+@media (max-width: 600px) {
+  .avatar-sm span { display: none; }
+  .navbar-paper { padding: 0 var(--space-sm); }
+  .navbar-left h1 { font-size: 1.1rem; }
+  .content-wrapper { padding: var(--space-sm); }
+  .activity-table th, .activity-table td { padding: 12px; font-size: 0.85rem; }
+  .stat-card { padding: var(--space-sm); }
+  .stat-card h3 { font-size: 1.6rem; }
+}
