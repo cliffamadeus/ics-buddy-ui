@@ -7,7 +7,6 @@
       <span class="material-icons">menu</span>
     </button>
     <h1>
-      <span class="material-icons">dashboard</span>
       Dashboard
     </h1>
   </div>
@@ -16,7 +15,6 @@
     <span class="material-icons">mail_outline</span>
     <div class="avatar-sm">
       <span class="material-icons">account_circle</span>
-      <span>Alex M.</span>
     </div>
   </div>
 </header>
