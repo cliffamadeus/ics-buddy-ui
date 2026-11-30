@@ -574,3 +574,97 @@ body.menu-open .sidebar-backdrop {
     padding: var(--space-sm);
   }
 }
+
+/* ============================================================
+   12. HOME / APPLETS PAGE STYLES
+   ============================================================ */
+
+.applet-grid {
+  display: grid;
+  /* Responsive grid: fits as many cards as possible, minimum 300px wide */
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-md);
+}
+
+.applet-card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-md);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.applet-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--elev-2);
+}
+
+.applet-icon-wrapper {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-md);
+}
+
+.applet-icon-wrapper .material-icons {
+  font-size: 32px;
+}
+
+.applet-content {
+  flex: 1;
+}
+
+.applet-content h3 {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--text-main);
+  margin-bottom: 8px;
+}
+
+.applet-content p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin-bottom: var(--space-md);
+}
+
+.applet-action {
+  display: flex;
+  justify-content: flex-end;
+  border-top: 1px solid var(--divider);
+  padding-top: var(--space-sm);
+  margin-top: auto;
+}
+
+/* Material Text Button */
+.btn-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  color: var(--primary-500);
+  font-size: 0.9rem;
+  font-weight: 500;
+  font-family: inherit;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-text:hover {
+  background-color: var(--primary-50);
+}
+
+.btn-text .material-icons {
+  font-size: 18px;
+  transition: transform 0.2s;
+}
+
+.btn-text:hover .material-icons {
+  transform: translateX(4px);
+}

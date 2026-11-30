@@ -9,6 +9,10 @@ $current_page = basename($_SERVER['PHP_SELF']);
       <span>paper·ly</span>
     </div>
 
+    <a href="home.php" class="nav-item <?php echo $current_page == 'home.php' ? 'active' : ''; ?>">
+      <span class="material-icons">home</span>
+      <span>Home</span>
+    </a>
     <a href="index.php" class="nav-item <?php echo $current_page == 'index.php' ? 'active' : ''; ?>">
       <span class="material-icons">dashboard</span>
       <span>Dashboard</span>
